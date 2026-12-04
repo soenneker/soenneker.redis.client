@@ -30,6 +30,18 @@ The parameterless `Get()` overload reads the connection string from configuratio
 
 Alternatively, pass a StackExchange.Redis connection string directly to `Get(connectionString)`.
 
+### Optional Garnet WebSocket transport
+
+Direct TCP is the default. To connect to the Cloudflare Garnet Worker from inside the application, configure the following values:
+
+| Setting | Value |
+| --- | --- |
+| `Azure:Redis:ConnectionString` | `garnet.internal.example.com:6379,ssl=true,abortConnect=false,connectTimeout=30000` with the Garnet password supplied through secret configuration. Use the hostname on the Garnet certificate. |
+| `Azure:Redis:WebSocket:Url` | The full Worker endpoint, such as `wss://cache.example.com/garnet`. Leave this unset or empty for direct TCP. |
+| `Azure:Redis:WebSocket:Token` | The Worker's relay bearer token, supplied from secret configuration. |
+
+The configured URL selects WebSockets for `Get()` and for `Get(connectionString)` with the exact configured default connection string. Other connection strings use their own StackExchange.Redis settings. Each physical Redis connection opens a binary WebSocket and performs its own Garnet TLS handshake inside it. The application must trust the Worker and Garnet certificates.
+
 ## Registration and use
 
 ```csharp
