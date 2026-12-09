@@ -44,7 +44,7 @@
     </ItemGroup>
 
     <ItemGroup>
-        <PackageReference Include="Soenneker.Dictionaries.Singletons" Version="11.0.159" />
+        <PackageReference Include="Soenneker.Dictionaries.Singletons" Version="11.0.160" />
         <PackageReference Include="Soenneker.Extensions.Configuration" Version="11.0.922" />
         <PackageReference Include="StackExchange.Redis" Version="3.5.0" />
     </ItemGroup>
