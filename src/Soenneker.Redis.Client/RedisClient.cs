@@ -47,7 +47,8 @@ public sealed class RedisClient : IRedisClient
             options.Tunnel = new GarnetWebSocketTunnel(endpoint, _webSocketToken, TimeSpan.FromMilliseconds(options.ConnectTimeout));
         }
 
-        _logger.LogDebug(">> REDIS: Connecting to {endpoint} ...", options.ToString(false));
+        if (_logger.IsEnabled(LogLevel.Debug))
+            _logger.LogDebug(">> REDIS: Connecting to {endpoint} ...", options.ToString(false));
 
         options.AllowAdmin = true;
 
